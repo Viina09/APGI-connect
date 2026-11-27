@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>APGI connect | Compare e compre materiais de construção</title>
+<meta name="description" content="Compare preço, frete e prazo de entrega de materiais de construção em várias lojas e compre pelo menor custo total.">
+<link rel="icon" type="image/png" href="img/favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600&family=Barlow+Condensed:wght@600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<a class="pular" href="#conteudo">Ir para o conteúdo</a>
+
+<header class="topo">
+  <div class="wrap topo-in">
+    <a class="logo" href="#home"><img src="img/logo.png" alt="APGI connect"></a>
+    <button class="menu-btn" id="menuBtn" aria-expanded="false" aria-controls="nav">Menu</button>
+    <nav id="nav" aria-label="Principal">
+      <a href="#home">Início</a>
+      <a href="#como-funciona">Como funciona</a>
+      <a href="#ajuda">Ajuda</a>
+      <a href="#pedidos" id="lnkPedidos" hidden>Meus pedidos</a>
+      <a href="#painel" id="lnkPainel" hidden>Painel da loja</a>
+    </nav>
+    <div class="acoes">
+      <a class="carrinho" href="#carrinho" aria-label="Abrir carrinho">
+        <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="20" r="1.5"/><circle cx="18" cy="20" r="1.5"/><path d="M2 3h3l2.7 12.4a1 1 0 001 .8h9.1a1 1 0 001-.8L21 7H6"/></svg>
+        <span id="cartBadge" hidden>0</span>
+      </a>
+      <div id="auth"></div>
+    </div>
+  </div>
+</header>
+
+<main id="conteudo">
+
+<!-- ========== INÍCIO ========== -->
+<section class="view" id="v-home">
+  <div class="hero">
+    <img class="hero-foto" src="img/hero.jpg" alt="">
+    <div class="wrap hero-texto">
+      <h1>Compare materiais de construção e compre pelo menor custo total.</h1>
+      <p>Veja preço, frete e prazo de entrega de cada loja lado a lado.</p>
+    </div>
+  </div>
+  <div class="wrap">
+    <form class="busca" id="formBusca" role="search">
+      <label class="campo c-grande"><span class="sr-only">O que você procura?</span>
+        <input type="search" id="buscaTexto" placeholder="O que você procura? Ex.: cimento, furadeira">
+      </label>
+      <label class="campo"><span class="sr-only">Categoria</span>
+        <select id="buscaCategoria"><option value="">Todas as categorias</option></select>
+      </label>
+      <label class="campo"><span class="sr-only">Orçamento máximo em reais</span>
+        <input type="text" id="buscaOrcamento" inputmode="decimal" placeholder="Orçamento máximo (R$)" maxlength="12">
+      </label>
+      <button type="submit" class="btn">Buscar produtos</button>
+    </form>
+
+    <div id="resultados" class="lista-area">
+      <div class="cab-lista"><h2 id="tituloLista">Produtos em destaque</h2><span id="contaLista" class="mudo"></span></div>
+      <div class="grade-prod" id="listaProdutos" aria-live="polite"></div>
+    </div>
+  </div>
+
+  <section class="como" id="como-funciona">
+    <div class="wrap como-in">
+      <div>
+        <h2>Como funciona</h2>
+        <ol class="passos">
+          <li><strong>1. Pesquise</strong><span>Digite o produto, escolha a categoria ou informe até quanto quer gastar.</span></li>
+          <li><strong>2. Compare</strong><span>Cada oferta mostra preço, frete e prazo. O total já vem somado.</span></li>
+          <li><strong>3. Compre</strong><span>Adicione ao carrinho, informe o endereço e finalize o pedido aqui mesmo.</span></li>
+        </ol>
+      </div>
+      <img src="img/mulher-laptop.png" alt="Ilustração de uma mulher sorrindo enquanto usa um notebook" loading="lazy">
+    </div>
+  </section>
+
+  <section class="wrap ajuda" id="ajuda">
+    <div>
+      <h2>Ajuda</h2>
+      <p>Dúvidas sobre um pedido ou sobre como comparar? Escreva para <strong>contato@apgiconnect.com</strong>.</p>
+      <p>Tem uma loja? Crie uma conta marcando “Sou uma loja” para anunciar seus produtos e entrar na comparação.</p>
+    </div>
+    <div>
+      <h2>Sobre</h2>
+      <p>O APGI connect é um projeto de TCC da ETEC: um comparador de preços de materiais de construção com carrinho e pedidos. O pagamento é simulado e nenhuma cobrança real é feita.</p>
+    </div>
+  </section>
+</section>
+
+<!-- ========== PRODUTO ========== -->
+<section class="view wrap" id="v-produto" hidden>
+  <p class="migalha"><a href="#home">Início</a> / <span id="migCat"></span></p>
+  <div id="produtoConteudo" aria-live="polite"></div>
+</section>
+
+<!-- ========== CARRINHO ========== -->
+<section class="view wrap" id="v-carrinho" hidden>
+  <h1 class="t-pag">Carrinho</h1>
+  <div id="cartConteudo" aria-live="polite"></div>
+</section>
+
+<!-- ========== FINALIZAR COMPRA ========== -->
+<section class="view wrap" id="v-checkout" hidden>
+  <h1 class="t-pag">Finalizar compra</h1>
+  <div id="checkoutConteudo"></div>
+</section>
+
+<!-- ========== MEUS PEDIDOS ========== -->
+<section class="view wrap" id="v-pedidos" hidden>
+  <h1 class="t-pag">Meus pedidos</h1>
+  <div id="pedidosConteudo"></div>
+</section>
+
+<!-- ========== PAINEL DA LOJA ========== -->
+<section class="view wrap" id="v-painel" hidden>
+  <h1 class="t-pag">Painel da loja</h1>
+  <div id="painelAviso"></div>
+  <div class="painel-grid" id="painelConteudo" hidden>
+    <form id="f-produto" class="form-caixa" enctype="multipart/form-data">
+      <h2>Anunciar produto</h2>
+      <label>Nome do produto<input type="text" name="nome" required minlength="3" maxlength="150" placeholder="Ex.: Cimento CP II 50 kg"></label>
+      <label>Categoria<select name="categoria_id" id="prodCategoria" required></select></label>
+      <div class="duas">
+        <label>Preço (R$)<input type="text" name="preco" inputmode="decimal" required placeholder="299,90"></label>
+        <label>Frete (R$)<input type="text" name="frete" inputmode="decimal" value="0" placeholder="0 = grátis"></label>
+      </div>
+      <div class="duas">
+        <label>Prazo (dias)<input type="number" name="prazo" min="1" max="60" required></label>
+        <label>Estoque<input type="number" name="estoque" min="1" max="9999" required></label>
+      </div>
+      <label>Descrição<textarea name="descricao" rows="3" maxlength="500"></textarea></label>
+      <label>Imagem (JPG, PNG ou WEBP, até 2 MB)<input type="file" name="imagem" accept="image/jpeg,image/png,image/webp"></label>
+      <p class="dica">Se o produto já existir no site, sua loja entra na comparação dele.</p>
+      <button type="submit" class="btn">Salvar produto</button>
+      <p class="msg" role="alert"></p>
+    </form>
+    <div>
+      <h2>Meus produtos anunciados</h2>
+      <ul class="meus" id="meusProdutos"></ul>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer class="rodape"><div class="wrap">© 2026 APGI connect. Projeto de TCC da ETEC. Pagamento simulado: nenhuma cobrança real é feita. <button type="button" class="btn-link rodape-btn" data-acao="reset-demo">Restaurar dados de exemplo</button></div></footer>
+<div id="toast" class="toast" role="status" hidden></div>
+
+<!-- ========== LOGIN / CADASTRO ========== -->
+<dialog id="dlg" aria-labelledby="dlgTitulo">
+  <button class="fechar" data-acao="fechar" aria-label="Fechar">&times;</button>
+  <h2 id="dlgTitulo">Entrar</h2>
+  <p class="aviso-dlg" id="dlgAviso" hidden></p>
+  <div class="abas" id="abas">
+    <button type="button" data-acao="aba" data-modo="login">Entrar</button>
+    <button type="button" data-acao="aba" data-modo="cadastro">Criar conta</button>
+  </div>
+
+  <form id="f-login">
+    <label>E-mail<input type="email" name="email" autocomplete="email" required></label>
+    <label>Senha
+      <span class="senha"><input type="password" name="senha" autocomplete="current-password" required>
+      <button type="button" class="olho" data-acao="olho" aria-label="Mostrar senha">Mostrar</button></span>
+    </label>
+    <button type="submit" class="btn">Entrar</button>
+    <button type="button" class="btn-link" data-acao="aba" data-modo="esqueci">Esqueci minha senha</button>
+    <p class="msg" role="alert"></p>
+  </form>
+
+  <form id="f-cadastro" hidden>
+    <label>Nome completo<input type="text" name="nome" autocomplete="name" required minlength="3"></label>
+    <label>E-mail<input type="email" name="email" autocomplete="email" required></label>
+    <label>Senha (mínimo 8 caracteres)
+      <span class="senha"><input type="password" name="senha" autocomplete="new-password" minlength="8" required>
+      <button type="button" class="olho" data-acao="olho" aria-label="Mostrar senha">Mostrar</button></span>
+    </label>
+    <label class="check"><input type="checkbox" name="loja" id="ckLoja"> Sou uma loja e quero anunciar produtos</label>
+    <label id="campoLoja" hidden>Nome da loja<input type="text" name="nome_loja" maxlength="100"></label>
+    <button type="submit" class="btn">Criar conta</button>
+    <p class="msg" role="alert"></p>
+  </form>
+
+  <form id="f-esqueci" hidden>
+    <p>Informe o e-mail da sua conta. Vamos gerar um link para criar uma nova senha.</p>
+    <label>E-mail<input type="email" name="email" autocomplete="email" required></label>
+    <button type="submit" class="btn">Gerar link</button>
+    <button type="button" class="btn-link" data-acao="aba" data-modo="login">Voltar para entrar</button>
+    <p class="msg" role="alert"></p>
+  </form>
+
+  <form id="f-redefinir" hidden>
+    <input type="hidden" name="token" id="tokenReset">
+    <label>Nova senha (mínimo 8 caracteres)
+      <span class="senha"><input type="password" name="senha" autocomplete="new-password" minlength="8" required>
+      <button type="button" class="olho" data-acao="olho" aria-label="Mostrar senha">Mostrar</button></span>
+    </label>
+    <button type="submit" class="btn">Salvar nova senha</button>
+    <p class="msg" role="alert"></p>
+  </form>
+</dialog>
+
+<script src="js/dados.js" defer></script>
+<script src="js/script.js" defer></script>
+</body>
+</html>
